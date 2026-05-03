@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-PT" xmlns:color="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portefólio | Engenharia Informática</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Integrado */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: #ffffff; /* Fundo global branco para as secções de baixo */
+            color: #1a1a1a;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- SECÇÃO HERO (TOPO) --- */
+        .hero {
+            background: #1a1a2e; /* Azul escuro */
+            color: #fff;
+            min-height: 100vh; /* Ocupa 100% da altura do ecrã, escondendo a parte branca */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Alinha o conteúdo ao topo e não ao centro */
+            align-items: center;
+            text-align: center;
+            padding: 40px 2rem 2rem 2rem; /* Espaço no topo para não colar à borda do browser */
+        }
+
+       /* --- AJUSTE ESPECÍFICO PARA SUBIR O BLOCO SUPERIOR --- */
+    .header-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: -80px; /* Puxa a foto e o que vem depois para cima */
+    }
+
+    .profile-pic {
+        width: 550px;
+        max-width: 85%;
+        height: auto;
+        margin-bottom: -20px; /* Encurta a distância entre a foto e o nome */
+        object-fit: contain;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        color: #00d2ff;
+        margin-bottom: 0px; /* Removida margem extra */
+        line-height: 1;
+    }
+
+    .hero h2 {
+        font-size: 1.4rem;
+        font-weight: 300;
+        margin-bottom: 45px; /* Dá um pouco de ar entre o texto e os botões */
+        color: #a9b3ce;
+    }
+
+        /* --- BOTÕES --- */
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 10px; font-size: 1rem; }
+        .btn-primary { background: #00d2ff; color: #1a1a2e; border: 2px solid #00d2ff; }
+        .btn-primary:hover { background: transparent; color: #00d2ff; }
+        .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+        .btn-outline:hover { background: #fff; color: #1a1a2e; }
+
+        /* --- RESTANTES SECÇÕES (Fundo Branco/Cinza claro) --- */
+        .section { padding: 80px 10%; background-color: #ffffff; } /* Força o fundo branco aqui */
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 50px; color: #1a1a2e; font-weight: 700; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: #00d2ff; margin: 10px auto 0; }
+
+        .about-text { text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: #555; }
+
+        /* Análise SWOT */
+        .swot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .swot-card { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .swot-card:hover { transform: translateY(-10px); }
+        .swot-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-size: 1.3rem; }
+        .s-title { color: #2ecc71; } .w-title { color: #e74c3c; } .o-title { color: #f1c40f; } .t-title { color: #e67e22; }
+
+        /* Portefólio */
+        .portfolio-bg { background: #1a1a2e; color: #fff; }
+        .portfolio-bg .section-title { color: #fff; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .project-card { background: #252541; border-radius: 10px; overflow: hidden; transition: transform 0.3s; }
+        .project-card:hover { transform: translateY(-10px); }
+        .project-img { width: 100%; height: 200px; background-color: #333; object-fit: cover; }
+        .project-info { padding: 25px; }
+        .project-info h3 { color: #00d2ff; margin-bottom: 10px; }
+        .project-info p { color: #a9b3ce; margin-bottom: 20px; font-size: 0.95rem; }
+        .tech-tags { margin-bottom: 15px; display: flex; gap: 10px; }
+        .tag { background: rgba(0, 210, 255, 0.1); color: #00d2ff; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; }
+        .project-link { color: #fff; text-decoration: none; border-bottom: 1px solid #00d2ff; font-size: 0.9rem; transition: color 0.3s; }
+        .project-link:hover { color: #00d2ff; }
+
+        /* Footer */
+        footer { background: #0f0f1a; text-align: center; padding: 30px; color: #a9b3ce; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<!-- SECÇÃO HERO -->
+<header class="hero">
+    <div class="header-container">
+        <img src="img.png" alt="Mónica Portugal" class="profile-pic">
+    </div>
+    <h1>Mónica Portugal</h1>
+    <h2>Futura Engenheira Informática | Foco em Metodologias Agile</h2>
+    <div class="btn-group">
+        <a href="https://drive.google.com/file/d/1vlOr3J46W7Vy6j0mgec7mA-tmQrfobl6/view?usp=sharing" class="btn btn-primary" target="_blank"><i class="fas fa-file-pdf"></i> Resume</a>
+        <a href="https://www.linkedin.com/in/mónica-portugal-502169335" class="btn btn-outline" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="https://drive.google.com/file/d/1c1sLSkJS2p4lCaaYRrE1I5oSIIm3c1BH/view?usp=sharing" class="btn btn-outline" target="_blank"><i class="fas fa-envelope-open-text"></i> Carta</a>
+        <a href="https://drive.google.com/file/d/1-P6oPDcLVY9ZjtPH-3ECrh9g73g9M1Jg/view?usp=sharing" class="btn btn-outline" target="_blank"><i class="fas fa-video"></i> Vídeo CV</a>
+    </div>
+</header>
+
+<!-- Resto das secções (com fundo branco) -->
+<section class="section">
+    <h2 class="section-title">Sobre Mim</h2>
+    <p class="about-text">
+        Estou no 1º ano de licenciatura em Engenharia Informática na Universidade Lusófona. Apaixonado por desenvolvimento de software e por resolver problemas complexos com código limpo. Acredito na força do trabalho em equipa e sou um grande entusiasta de metodologias ágeis (Scrum), procurando sempre entregar valor contínuo e escalável.
+    </p>
+</section>
+
+<section class="section" style="background-color: #f0f2f5;">
+    <h2 class="section-title">Análise SWOT</h2>
+    <div class="swot-grid">
+        <div class="swot-card">
+            <h3 class="s-title"><i class="fas fa-dumbbell"></i> Strengths</h3>
+            <p>Base sólida em Java, C e Kotlin. Fortes capacidades de resolução de problemas e adaptabilidade ao trabalho em equipa sob frameworks Agile.</p>
+        </div>
+        <div class="swot-card">
+            <h3 class="w-title"><i class="fas fa-link"></i> Weaknesses</h3>
+            <p>Domínio apenas de linguagens introdutórias (como C ou Python), com pouca experiência em frameworks modernos. Poucos projetos práticos concluídos para demonstração além dos trabalhos acadêmicos.</p>
+        </div>
+        <div class="swot-card">
+            <h3 class="o-title"><i class="fas fa-lightbulb"></i> Opportunities</h3>
+            <p>Realização de um estágio na CGI por 6 meses, levando a conhecer o trabalho em equipa sob frameworks agile (Scrum), como uma leve preparação para o mercado de trabalho.</p>
+        </div>
+        <div class="swot-card">
+            <h3 class="t-title"><i class="fas fa-bolt"></i> Threats</h3>
+            <p>Elevada competitividade no mercado de trabalho para *Junior Developers* e a rápida evolução tecnológica que exige constante requalificação.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section portfolio-bg">
+    <h2 class="section-title">Portefólio de Projetos</h2>
+    <div class="portfolio-grid">
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Campo DEISlado" class="project-img">
+            <div class="project-info">
+                <h3>Campo DEISlado</h3>
+                <p>Desenvolvimento de um jogo de consola em <strong>Kotlin</strong>. Implementação de algoritmos para revelação de minas, sistema de ajuda e cálculo de caminho entre coordenadas.</p>
+                <div class="tech-tags">
+                    <span class="tag">Kotlin</span>
+                    <span class="tag">Algoritmos</span>
+                    <span class="tag">Matrizes</span>
+                </div>
+                <a href="https://github.com/mtuga/ProjetoCC" class="project-link" target="_blank"><i class="fab fa-github"></i> Ver Código Fonte</a>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Projeto 2" class="project-img">
+            <div class="project-info">
+                <h3>DeisiWorldMeter</h3>
+                <p>Simulador de dados populacionais globais que processa ficheiros CSV e gere informações de países e cidades.</p>
+                <div class="tech-tags">
+                    <span class="tag">C</span>
+                    <span class="tag">JUnit</span>
+                    <span class="tag">Data Processing</span>
+                </div>
+                <a href="https://github.com/mtuga/ProjetoDEiseworld" class="project-link" target="_blank"><i class="fab fa-github"></i> Ver Código Fonte</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Mónica Chaves Portugal. Feito com foco, café e código.</p>
+</footer>
+
+</body>
+</html>
